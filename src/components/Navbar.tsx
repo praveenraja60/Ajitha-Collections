@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, Search, ShoppingBag, X, Heart } from 'lucide-react'
 import { INSTAGRAM_URL, whatsappLink } from '../lib/whatsapp'
 import { scrollToId } from '../lib/scroll'
-import { useCart } from '../lib/cart'
+import { useCart } from '../lib/cart.tsx'
 import { readWishlist, WISHLIST_EVENT } from '../lib/wishlist'
 import InstagramGlyph from './InstagramGlyph'
 import { easeLuxury } from '../lib/motion'
@@ -33,6 +33,17 @@ export default function Navbar() {
   const linkClass =
     'nav-link text-[13px] font-medium tracking-[0.08em] text-ink/80 uppercase'
   const wishLoved = wishCount > 0
+
+  useEffect(() => {
+    setOpen(false)
+  }, [location.pathname])
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -84,7 +95,7 @@ export default function Navbar() {
           : 'border-burgundy/30'
       }`}
     >
-      <p className="bg-[#702D3B] px-4 py-1.5 text-center text-[11px] tracking-[0.16em] text-[#F8F4ED] uppercase">
+      <p className="bg-[#A9C7E8]/80 px-4 py-1.5 text-center text-[11px] tracking-[0.16em] text-[#3A3348] uppercase backdrop-blur-md">
         Made to order · about 15 days
       </p>
       <nav
@@ -165,7 +176,7 @@ export default function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-beige bg-ivory px-4 py-2.5"
+            className="overflow-hidden border-t border-white/50 bg-[#F6F2FB]/55 px-4 py-2.5 backdrop-blur-xl"
           >
             <input
               value={query}
@@ -179,23 +190,52 @@ export default function Navbar() {
 
       <AnimatePresence>
         {open && (
-          <motion.ul
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: easeLuxury }}
-            className="flex flex-col overflow-hidden border-t border-beige bg-ivory px-5 py-3 text-ink min-[1100px]:hidden"
-          >
-            <li><Link to="/" className="block min-h-11 py-3 text-sm text-ink" onClick={() => setOpen(false)}>Home</Link></li>
-            <li><Link to="/products" className="block min-h-11 py-3 text-sm text-ink" onClick={() => setOpen(false)}>Collections</Link></li>
-            <li>
-              <a href={whatsappLink()} target="_blank" rel="noreferrer" className="block min-h-11 py-3 text-sm text-ink" onClick={() => setOpen(false)}>
-                WhatsApp
-              </a>
-            </li>
-            <li><button type="button" className="block min-h-11 w-full py-3 text-left text-sm text-ink" onClick={() => goSection('about')}>About</button></li>
-            <li><button type="button" className="block min-h-11 w-full py-3 text-left text-sm text-ink" onClick={() => goSection('contact')}>Contact</button></li>
-          </motion.ul>
+          <>
+            <motion.button
+              type="button"
+              aria-label="Close menu"
+              className="fixed inset-0 z-[60] bg-[#282522]/35 min-[1100px]:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              onClick={() => setOpen(false)}
+            />
+            <motion.div
+              role="dialog"
+              aria-label="Menu"
+              className="fixed top-3 right-3 bottom-3 z-[70] flex w-[min(82vw,300px)] flex-col overflow-hidden rounded-[28px] border border-white/70 bg-[#F6F2FB]/55 px-5 py-6 text-ink shadow-[0_24px_60px_rgba(142,180,216,0.28)] backdrop-blur-2xl min-[1100px]:hidden"
+              initial={{ x: 40, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: 40, opacity: 0 }}
+              transition={{ duration: 0.32, ease: easeLuxury }}
+            >
+              <p className="font-script text-[2.4rem] leading-none text-burgundy">Ajitha</p>
+              <p className="mt-1 text-[10px] tracking-[0.28em] text-muted uppercase">Collection</p>
+              <motion.ul
+                className="mt-6 flex flex-col"
+                initial="hidden"
+                animate="show"
+                variants={{ show: { transition: { staggerChildren: 0.05 } } }}
+              >
+                {[
+                  { label: 'Home', node: <Link to="/" className="block min-h-12 py-3 font-display text-[1.65rem] text-ink" onClick={() => setOpen(false)}>Home</Link> },
+                  { label: 'Collections', node: <Link to="/products" className="block min-h-12 py-3 font-display text-[1.65rem] text-ink" onClick={() => setOpen(false)}>Collections</Link> },
+                  { label: 'WhatsApp', node: <a href={whatsappLink()} target="_blank" rel="noreferrer" className="block min-h-12 py-3 font-display text-[1.65rem] text-ink" onClick={() => setOpen(false)}>WhatsApp</a> },
+                  { label: 'About', node: <button type="button" className="block min-h-12 w-full py-3 text-left font-display text-[1.65rem] text-ink" onClick={() => goSection('about')}>About</button> },
+                  { label: 'Contact', node: <button type="button" className="block min-h-12 w-full py-3 text-left font-display text-[1.65rem] text-ink" onClick={() => goSection('contact')}>Contact</button> },
+                ].map((item) => (
+                  <motion.li
+                    key={item.label}
+                    variants={{ hidden: { opacity: 0, x: 16 }, show: { opacity: 1, x: 0 } }}
+                    className="border-b border-beige/80 last:border-0"
+                  >
+                    {item.node}
+                  </motion.li>
+                ))}
+              </motion.ul>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </motion.header>

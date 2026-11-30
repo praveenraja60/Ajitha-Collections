@@ -6,6 +6,15 @@ import InstagramGlyph from './InstagramGlyph'
 import Reveal from './Reveal'
 import { fadeScale, imageZoom, stagger, view } from '../lib/motion'
 
+const frames = [
+  'col-span-2 aspect-[4/5] rounded-[28px] sm:col-span-2 sm:row-span-2 sm:aspect-[3/4]',
+  'aspect-square rounded-full',
+  'aspect-[4/5] rounded-2xl',
+  'col-span-2 aspect-[16/10] rounded-[32px] sm:col-span-2 sm:aspect-[5/3]',
+  'aspect-[3/4] rounded-[22px]',
+  'aspect-square rounded-[40%]',
+]
+
 const posts = [
   { src: products[0]?.main.src, alt: products[0]?.name ?? 'Ajitha Collection' },
   { src: HERO_SUPPORT.three, alt: 'Atelier look' },
@@ -17,7 +26,7 @@ const posts = [
 
 export default function InstagramGallery() {
   return (
-    <section className="content-auto px-4 py-4 sm:px-6 sm:py-5">
+    <section className="content-auto px-4 py-10 sm:px-6 sm:py-14">
       <div className="mx-auto max-w-7xl">
         <Reveal className="flex items-end justify-between gap-3">
           <div>
@@ -33,16 +42,16 @@ export default function InstagramGallery() {
           initial="hidden"
           whileInView="show"
           viewport={view}
-          className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6"
+          className="mt-6 grid grid-cols-2 items-stretch gap-3 sm:grid-cols-4 sm:gap-4"
         >
-          {posts.map((post) => (
+          {posts.map((post, index) => (
             <motion.a
               key={post.src}
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noreferrer"
               variants={fadeScale}
-              className="group relative aspect-square overflow-hidden rounded-[10px] bg-cream"
+              className={`group relative overflow-hidden bg-cream shadow-[0_12px_30px_rgba(40,21,26,0.06)] ${frames[index] ?? 'aspect-square rounded-2xl'}`}
             >
               <motion.img
                 src={post.src}

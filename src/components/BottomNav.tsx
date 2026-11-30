@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { LayoutGroup, motion } from 'framer-motion'
-import { Heart, Home, LayoutGrid, Search, ShoppingBag } from 'lucide-react'
-import { useCart } from '../lib/cart'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Heart, Home, LayoutGrid, Menu, Search, ShoppingBag, X } from 'lucide-react'
+import { useCart } from '../lib/cart.tsx'
 import { readWishlist, WISHLIST_EVENT } from '../lib/wishlist'
-import { springSoft } from '../lib/motion'
+import { easeLuxury } from '../lib/motion'
 
 const tabs = [
   { to: '/', label: 'Home', icon: Home, match: (p: string) => p === '/' },
@@ -17,7 +17,12 @@ const tabs = [
 export default function BottomNav() {
   const { pathname } = useLocation()
   const { count } = useCart()
+  const [open, setOpen] = useState(false)
   const [wishCount, setWishCount] = useState(0)
+
+  useEffect(() => {
+    setOpen(false)
+  }, [pathname])
 
   useEffect(() => {
     const sync = () => setWishCount(readWishlist().length)
@@ -35,47 +40,57 @@ export default function BottomNav() {
   }, [])
 
   return (
-    <nav
-      className="site-glass fixed inset-x-0 bottom-0 z-50 border-t border-beige/70 pb-[env(safe-area-inset-bottom)] lg:hidden"
-      aria-label="Mobile"
-    >
-      <LayoutGroup>
-        <div className="flex">
-          {tabs.map((tab) => {
-            const active = tab.match(pathname)
-            const Icon = tab.icon
-            const savedLoved = tab.label === 'Saved' && wishCount > 0
-            return (
-              <Link
-                key={tab.label}
-                to={tab.to}
-                className={`relative flex flex-1 flex-col items-center gap-0.5 py-2.5 text-[9px] tracking-[0.16em] uppercase transition-colors ${
-                  active || savedLoved ? 'text-burgundy' : 'text-muted'
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="bottom-nav-glow"
-                    className="absolute inset-x-3 top-0 h-0.5 rounded-full bg-burgundy"
-                    transition={springSoft}
-                  />
-                )}
-                <motion.span whileTap={{ scale: 0.88 }} className="relative inline-flex">
-                  <Icon
-                    size={20}
-                    strokeWidth={active || savedLoved ? 1.75 : 1.5}
-                    fill={savedLoved ? 'currentColor' : 'none'}
-                  />
-                  {'badge' in tab && tab.badge && count > 0 && (
-                    <span className="absolute -top-0.5 -right-1.5 h-1.5 w-1.5 rounded-full bg-burgundy" />
-                  )}
-                </motion.span>
-                {tab.label}
-              </Link>
-            )
-          })}
-        </div>
-      </LayoutGroup>
-    </nav>
+    <div className="pointer-events-none fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-[max(0.75rem,env(safe-area-inset-left))] z-50 lg:hidden">
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            aria-label="Mobile"
+            className="pointer-events-auto mb-3 flex w-[168px] flex-col gap-2 rounded-[24px] border border-white/70 bg-[#F6F2FB]/60 p-2 shadow-[0_16px_40px_rgba(142,180,216,0.28)] backdrop-blur-2xl"
+            initial={{ opacity: 0, y: 12, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.96 }}
+            transition={{ duration: 0.22, ease: easeLuxury }}
+          >
+            {tabs.map((tab, index) => {
+              const active = tab.match(pathname)
+              const Icon = tab.icon
+              const savedLoved = tab.label === 'Saved' && wishCount > 0
+              return (
+                <motion.div
+                  key={tab.label}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.04, duration: 0.2, ease: easeLuxury }}
+                >
+                  <Link
+                    to={tab.to}
+                    className={`flex min-h-11 items-center gap-3 rounded-2xl px-3 text-[12px] tracking-[0.14em] uppercase ${
+                      active || savedLoved ? 'bg-burgundy/10 text-burgundy' : 'text-ink'
+                    }`}
+                  >
+                    <span className="relative inline-flex">
+                      <Icon size={18} strokeWidth={1.6} fill={savedLoved ? 'currentColor' : 'none'} />
+                      {'badge' in tab && tab.badge && count > 0 && (
+                        <span className="absolute -top-0.5 -right-1.5 h-1.5 w-1.5 rounded-full bg-burgundy" />
+                      )}
+                    </span>
+                    {tab.label}
+                  </Link>
+                </motion.div>
+              )
+            })}
+          </motion.nav>
+        )}
+      </AnimatePresence>
+      <button
+        type="button"
+        className="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full border border-white/70 bg-[#E8886A]/90 text-white shadow-[0_12px_28px_rgba(232,136,106,0.4)] backdrop-blur-md"
+        aria-label={open ? 'Close menu' : 'Open menu'}
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+      >
+        {open ? <X size={22} strokeWidth={1.6} /> : <Menu size={22} strokeWidth={1.6} />}
+      </button>
+    </div>
   )
 }

@@ -12,23 +12,23 @@
   --font-sans: "Outfit", system-ui, sans-serif;
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-script: "Great Vibes", cursive;
-  /* Light ivory surfaces, dark type */
-  --color-canvas: #f8f4ed;
-  --color-ivory: #ffffff;
-  --color-cream: #e8dcd0;
-  --color-beige: #e8dcd0;
-  --color-blush: #e8dcd0;
-  --color-champagne: #f8f4ed;
-  --color-burgundy: #702d3b;
-  --color-wine: #54202f;
-  --color-rose: #702d3b;
-  --color-amber: #702d3b;
-  --color-plum: #282522;
-  --color-brown: #54202f;
-  --color-gold: #b89a68;
-  --color-ink: #282522;
-  --color-mauve: #82756f;
-  --color-muted: #82756f;
+  /* Powder blue, soft lavender white, warm sunset peach */
+  --color-canvas: #d5e6f6;
+  --color-ivory: #f6f2fb;
+  --color-cream: #ebe4f6;
+  --color-beige: #d5cbe8;
+  --color-blush: #f8d7c4;
+  --color-champagne: #f6f2fb;
+  --color-burgundy: #e8886a;
+  --color-wine: #d06a4c;
+  --color-rose: #e8886a;
+  --color-amber: #e07a5f;
+  --color-plum: #3a3348;
+  --color-brown: #e07a5f;
+  --color-gold: #8eb4d8;
+  --color-ink: #3a3348;
+  --color-mauve: #6e657c;
+  --color-muted: #6e657c;
 }
 
 html,
@@ -48,11 +48,11 @@ body {
   letter-spacing: 0.03em;
   line-height: 1.7;
   color: var(--color-ink);
-  background-color: #f8f3eb;
+  background-color: #d5e6f6;
   background-image:
-    radial-gradient(900px 480px at 0% 0%, rgba(168, 90, 102, 0.08), transparent 55%),
-    radial-gradient(800px 420px at 100% 8%, rgba(243, 228, 225, 0.75), transparent 50%),
-    linear-gradient(180deg, #fffdfb 0%, #fbf7f4 48%, #f6efe9 100%);
+    radial-gradient(900px 480px at 0% 0%, rgba(142, 180, 216, 0.55), transparent 55%),
+    radial-gradient(800px 420px at 100% 8%, rgba(248, 176, 140, 0.45), transparent 50%),
+    linear-gradient(180deg, #f7f3fc 0%, #e4eef8 48%, #f8e4d8 100%);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   text-rendering: optimizeLegibility;
@@ -65,14 +65,14 @@ body {
 }
 
 ::selection {
-  background: rgba(196, 98, 45, 0.2);
-  color: #2a1e18;
+  background: rgba(232, 136, 106, 0.28);
+  color: #3a3348;
 }
 
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
-  outline: 2px solid #a85a66;
+  outline: 2px solid #e8886a;
   outline-offset: 2px;
 }
 
@@ -155,7 +155,7 @@ input:focus-visible {
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.01em;
   line-height: 1.2;
-  color: #54202f;
+  color: #e07a5f;
 }
 
 .price::after,
@@ -202,7 +202,7 @@ input:focus-visible {
   transition: color 0.25s ease;
 }
 .nav-link:hover {
-  color: #722b40;
+  color: #6e2f3a;
 }
 .nav-link::after {
   content: "";
@@ -211,7 +211,7 @@ input:focus-visible {
   bottom: -6px;
   width: 100%;
   height: 1px;
-  background: #d5b77a;
+  background: #8eb4d8;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s ease;
@@ -226,7 +226,7 @@ input:focus-visible {
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #722b40;
+  color: #6e2f3a;
 }
 
 .section-title {
@@ -255,12 +255,28 @@ input:focus-visible {
   }
 }
 
+.look-card {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.look-card:hover {
+  transform: translateY(-6px);
+}
+
+.look-card__photo {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.look-card:hover .look-card__photo {
+  transform: scale(1.045);
+}
+
 .display-title {
   margin-top: 0.25rem;
   font-family: var(--font-display);
   font-weight: 600;
   line-height: 1.12;
-  color: #292321;
+  color: #3a3348;
   font-size: clamp(1.7rem, 3.2vw, 2.75rem);
 }
 
@@ -279,8 +295,8 @@ img {
 
 input,
 textarea {
-  color: #2a221f;
-  background-color: #fffdfb;
+  color: #3a3348;
+  background-color: #f6f2fb;
 }
 
 input::placeholder,
@@ -297,8 +313,8 @@ textarea::placeholder {
   min-height: 48px;
   padding: 12px 28px;
   border-radius: 999px;
-  border: 1px solid #702d3b;
-  background: #702d3b;
+  border: 1px solid #e8886a;
+  background: #e8886a;
   color: #ffffff;
   font-family: var(--font-sans);
   font-size: 12px;
@@ -320,8 +336,8 @@ textarea::placeholder {
 }
 
 .btn:hover {
-  background: #54202f;
-  border-color: #54202f;
+  background: #d06a4c;
+  border-color: #d06a4c;
   color: #ffffff;
   transform: translateY(-2px);
   box-shadow: 0 12px 28px rgba(168, 90, 102, 0.28);
@@ -333,15 +349,15 @@ textarea::placeholder {
 }
 
 .btn-outline {
-  background: #ffffff;
-  border-color: #722b40;
-  color: #722b40;
+  background: rgba(246, 242, 251, 0.45);
+  border-color: #8eb4d8;
+  color: #3a3348;
   box-shadow: none;
 }
 
 .btn-outline:hover {
-  background: #a85a66;
-  border-color: #a85a66;
+  background: #e8886a;
+  border-color: #e8886a;
   color: #ffffff;
 }
 
@@ -352,13 +368,13 @@ textarea::placeholder {
   width: 44px;
   height: 44px;
   border-radius: 999px;
-  color: #a85a66;
+  color: #e07a5f;
   transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
 }
 
 .icon-btn:hover {
-  background: rgba(196, 98, 45, 0.12);
-  color: #d4783a;
+  background: rgba(232, 136, 106, 0.16);
+  color: #3a3348;
 }
 
 .icon-btn:active {
@@ -411,7 +427,7 @@ textarea::placeholder {
 }
 
 .like-btn.is-loved {
-  background: linear-gradient(145deg, #c48992, #a85a66);
+  background: linear-gradient(145deg, #f4b08c, #e8886a);
   color: #fff;
   border-color: rgba(244, 245, 248, 0.4);
 }
@@ -421,7 +437,7 @@ textarea::placeholder {
   height: 44px;
   border: 1px solid rgba(196, 98, 45, 0.28);
   background: transparent;
-  color: #a85a66;
+  color: #6e2f3a;
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -434,7 +450,7 @@ textarea::placeholder {
 }
 
 .like-btn--nav.is-loved {
-  background: linear-gradient(145deg, #c48992, #a85a66);
+  background: linear-gradient(145deg, #f4b08c, #e8886a);
   color: #fff;
   border-color: transparent;
   box-shadow: 0 6px 14px rgba(196, 98, 45, 0.28);
@@ -445,41 +461,41 @@ textarea::placeholder {
 }
 
 .site-glass {
-  background: rgba(255, 253, 251, 0.94);
-  backdrop-filter: blur(16px) saturate(1.1);
-  -webkit-backdrop-filter: blur(16px) saturate(1.1);
-  border-color: rgba(224, 208, 188, 0.85);
+  background: rgba(246, 242, 251, 0.55);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border-color: rgba(255, 255, 255, 0.7);
 }
 
 .site-header {
-  background: rgba(255, 253, 251, 0.92);
-  backdrop-filter: blur(16px) saturate(1.05);
-  -webkit-backdrop-filter: blur(16px) saturate(1.05);
-  border-color: rgba(234, 223, 214, 0.95);
+  background: rgba(246, 242, 251, 0.55);
+  backdrop-filter: blur(22px) saturate(1.35);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  border-color: rgba(255, 255, 255, 0.75);
 }
 
 .site-header .icon-btn {
-  color: #a85a66;
+  color: #e07a5f;
 }
 
 .site-header .icon-btn:hover {
-  background: rgba(168, 90, 102, 0.1);
-  color: #6f3d46;
+  background: rgba(232, 136, 106, 0.16);
+  color: #3a3348;
 }
 
 .site-header .like-btn--nav {
-  border-color: rgba(168, 90, 102, 0.28);
-  color: #a85a66;
+  border-color: rgba(31, 122, 120, 0.5);
+  color: #e07a5f;
 }
 
 .site-header .like-btn--nav:hover {
-  background: rgba(168, 90, 102, 0.1);
-  color: #6f3d46;
-  border-color: rgba(168, 90, 102, 0.45);
+  background: rgba(232, 136, 106, 0.16);
+  color: #3a3348;
+  border-color: rgba(31, 122, 120, 0.7);
 }
 
 .site-header .like-btn--nav.is-loved {
-  background: linear-gradient(145deg, #c48992, #a85a66);
+  background: linear-gradient(145deg, #f4b08c, #e8886a);
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.35);
 }
@@ -521,7 +537,7 @@ textarea::placeholder {
 
 @media (max-width: 1023px) {
   .wa-fab {
-    bottom: calc(5.25rem + env(safe-area-inset-bottom));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
   }
 }
 
@@ -590,12 +606,24 @@ textarea::placeholder {
     transform: scaleX(1);
   }
   .btn:hover,
-  .icon-btn:active {
+  .icon-btn:active,
+  .look-card,
+  .look-card:hover,
+  .look-card:hover .look-card__photo {
     transform: none;
   }
 }
 
-.site-footer,
-.site-footer :where(p, a, span, li) {
-  color: #f8f4ed;
+.site-footer {
+  background: rgba(246, 242, 251, 0.42);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+}
+
+.site-footer :where(p, span, li) {
+  color: #3a3348;
+}
+
+.site-footer a:not(.btn) {
+  color: #3a3348;
 }

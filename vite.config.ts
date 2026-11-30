@@ -6,6 +6,9 @@ import { dressApiPlugin } from './vite-plugin-dress-api.ts'
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), imageCatalogPlugin(process.cwd()), dressApiPlugin(process.cwd())],
+  resolve: {
+    extensions: ['.mjs', '.mts', '.tsx', '.ts', '.jsx', '.js', '.json'],
+  },
   server: {
     hmr: false,
     watch: {

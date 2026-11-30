@@ -7,7 +7,7 @@ import ProductGallery from '../components/ProductGallery'
 import ProductRail from '../components/ProductRail'
 import Seo from '../components/Seo'
 import { productEnquiryMessage, whatsappLink } from '../lib/whatsapp'
-import { useCart } from '../lib/cart'
+import { useCart } from '../lib/cart.tsx'
 import { readWishlist, toggleWishlist } from '../lib/wishlist'
 import { easeLuxury } from '../lib/motion'
 

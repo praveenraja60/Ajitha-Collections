@@ -11,8 +11,8 @@ export default function ProductCard({ product }: { product: ShopProduct }) {
   const second = product.images[1]?.src
 
   return (
-    <article className="group min-w-0">
-      <div className="relative overflow-hidden rounded-md bg-cream ring-1 ring-beige">
+    <article className="look-card group min-w-0">
+      <div className="relative overflow-hidden rounded-[18px] bg-cream shadow-[0_10px_28px_rgba(40,21,26,0.06)] ring-1 ring-beige">
         <Link to={`/products/${product.id}`} className="block">
           {product.main.src ? (
           <img
@@ -22,8 +22,8 @@ export default function ProductCard({ product }: { product: ShopProduct }) {
             height={400}
             decoding="async"
             loading="lazy"
-            className={`aspect-[3/4] w-full object-cover object-top transition duration-500 ease-out ${
-              second ? 'group-hover:opacity-0' : 'group-hover:scale-[1.04]'
+            className={`look-card__photo aspect-[3/4] w-full object-cover object-top ${
+              second ? 'group-hover:opacity-0' : ''
             }`}
           />
           ) : (
@@ -37,7 +37,7 @@ export default function ProductCard({ product }: { product: ShopProduct }) {
               height={400}
               decoding="async"
               loading="lazy"
-              className="absolute inset-0 aspect-[3/4] h-full w-full object-cover object-top opacity-0 transition duration-500 ease-out group-hover:opacity-100 group-hover:scale-[1.03]"
+              className="look-card__photo absolute inset-0 aspect-[3/4] h-full w-full object-cover object-top opacity-0 group-hover:opacity-100"
             />
           )}
         </Link>

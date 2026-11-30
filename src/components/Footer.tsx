@@ -32,7 +32,7 @@ export default function Footer() {
 
   return (
     <motion.footer
-      className="site-footer relative overflow-hidden border-t border-beige pb-[calc(4.75rem+env(safe-area-inset-bottom))] text-ink lg:pb-0"
+      className="site-footer relative overflow-hidden border-t border-beige pb-[calc(5.5rem+env(safe-area-inset-bottom))] text-ink lg:pb-0"
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px' }}
@@ -43,7 +43,7 @@ export default function Footer() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            '#702D3B',
+            'transparent',
         }}
       />
       <div

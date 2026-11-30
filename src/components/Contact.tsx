@@ -5,15 +5,16 @@ import { easeLuxury, imageZoom, view } from '../lib/motion'
 
 export default function Contact() {
   return (
-    <section id="contact" className="content-auto px-4 py-4 sm:px-6 sm:py-5">
+    <section id="contact" className="content-auto px-4 py-10 sm:px-6 sm:py-14">
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={view}
         transition={{ duration: 0.3, ease: easeLuxury }}
-        className="mx-auto grid max-w-7xl overflow-hidden rounded-[14px] border border-beige bg-ivory/85 md:grid-cols-2"
+        className="mx-auto grid max-w-7xl items-center gap-6 rounded-[28px] border border-beige bg-ivory/90 px-4 py-6 shadow-[0_18px_48px_rgba(40,21,26,0.05)] sm:px-8 md:grid-cols-[220px_1fr] md:gap-10 md:py-8"
       >
-        <div className="overflow-hidden">
+        <div className="relative mx-auto w-44 sm:w-52">
+          <span aria-hidden className="absolute inset-2 rounded-full border border-gold/60" />
           <motion.img
             src={HERO_SUPPORT.four}
             alt="Ajitha Collection studio"
@@ -21,7 +22,7 @@ export default function Contact() {
             whileInView="show"
             viewport={view}
             variants={imageZoom}
-            className="h-40 w-full object-cover object-top md:h-full md:min-h-[200px] md:max-h-[240px]"
+            className="aspect-square w-full rounded-full object-cover object-top shadow-[0_16px_36px_rgba(40,21,26,0.12)]"
           />
         </div>
         <div className="flex flex-col justify-center px-5 py-6 sm:px-8">

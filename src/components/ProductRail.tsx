@@ -99,7 +99,7 @@ export default function ProductRail({
   }, [products, loop.length, reduce])
 
   return (
-    <section ref={sectionRef} className="px-4 py-4 sm:px-6 sm:py-5">
+    <section ref={sectionRef} className="px-4 py-10 sm:px-6 sm:py-14">
       <div className="mx-auto max-w-7xl">
         <Reveal className="mb-3 flex items-end justify-between gap-3">
           <div>

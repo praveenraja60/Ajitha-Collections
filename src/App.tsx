@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { motion, MotionConfig } from "framer-motion";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
-import WhatsAppButton from "./components/WhatsAppButton";
-import BottomNav from "./components/BottomNav";
-import DreamcatcherCharm from "./components/DreamcatcherCharm";
-import AmbientGlow from "./components/AmbientGlow";
+import Navbar from "./components/Navbar.tsx";
+import Footer from "./components/Footer.tsx";
+import WhatsAppButton from "./components/WhatsAppButton.tsx";
+import BottomNav from "./components/BottomNav.tsx";
+import DreamcatcherCharm from "./components/DreamcatcherCharm.tsx";
+import AmbientGlow from "./components/AmbientGlow.tsx";
 
 export default function App() {
   const location = useLocation();
@@ -26,7 +26,7 @@ export default function App() {
       <AmbientGlow />
       <div className="relative z-[1] flex min-h-svh flex-col">
         <Navbar />
-        <main className="max-w-[100vw] flex-1 overflow-x-clip pb-[calc(8rem+env(safe-area-inset-bottom))] lg:pb-0">
+        <main className="max-w-[100vw] flex-1 overflow-x-clip pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-0">
           <motion.div
             key={location.pathname}
             initial={{ opacity: 0, y: 10 }}

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { useCart, cartWhatsAppText } from '../lib/cart'
+import { useCart, cartWhatsAppText } from '../lib/cart.tsx'
 import { useDresses } from '../lib/dresses'
 import Seo from '../components/Seo'
 import { whatsappLink } from '../lib/whatsapp'
